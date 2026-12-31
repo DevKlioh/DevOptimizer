@@ -1,0 +1,176 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DevOptimizer · Server owner guide</title><meta name="description" content="Install DevOptimizer, investigate lag on Paper and Purpur, and compare server performance."><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><a class="skip" href="#overview">Skip navigation</a><header><button id="menu" aria-label="Toggle navigation" aria-controls="side" aria-expanded="false">☰</button><a class="brand" href="#overview"><img src="logo.svg" alt="">Dev<span>Optimizer</span></a><code>v0.0.1</code><a class="support" href="https://discord.gg/D9NkMAMTd3">Discord ↗</a><button id="theme">☀ Light</button></header>
+<div class="layout"><nav id="side"><a class="search" href="#commands">⌕ Find a command</a><small>Start here</small><a href="#overview">Overview</a><a href="#installation">Installation</a><small>Server tools</small><a href="#features">Features</a><a href="#performance">Performance</a><a href="#dashboard">Dashboard</a><small>Reference</small><a href="#commands">Commands</a><a href="#faq">FAQ</a><small>DevKlioh</small><a href="https://devklioh.shop">Plugin catalog ↗</a><a href="https://monitor.devklioh.shop">Dashboard access ↗</a></nav>
+<main><section id="overview"><div class="hero"><div><small>DEVKLIOH &nbsp; / &nbsp; SERVER OPTIMIZATION</small><h1>Dev<span>Optimizer</span></h1><p>Find what’s slowing your server down. Measure whether your changes help.</p><a class="primary" href="#installation">Get started ↓</a><a class="secondary" href="#dashboard">Dashboard guide</a></div><img src="island.svg" alt=""></div>
+<div class="meta">Paper &amp; Purpur &nbsp; · &nbsp; Target 1.21.11+ &nbsp; · &nbsp; Free plugin</div>
+<h2>What do you want to do?</h2><div class="cards"><a href="#performance"><b>Investigate lag ↗</b>Read the health score and find a busy area.</a><a href="#features"><b>Choose a mode ↗</b>Decide which changes to approve yourself.</a><a href="#dashboard"><b>Monitor remotely ↗</b>Open your private dashboard from Minecraft.</a></div>
+<p>DevOptimizer helps you keep the server responsive while protecting the things players care about, from views across town to the way farms run. Start with Auto Detect and review one change at a time.</p></section><section id="installation"><small>01 / Getting started</small><h1>Install DevOptimizer</h1>
+<p>DevOptimizer targets Paper and Purpur 1.21.11 and later. Use the Java version required by your server. Test your exact server version on a copy before updating a live world.</p>
+<h2>Install or update</h2>
+<ol type="1">
+<li>Get the DevOptimizer plugin JAR from <a href="https://devklioh.shop">DevKlioh</a>. If it comes in a ZIP, extract the JAR first.</li>
+<li>Stop the Minecraft server. Back up your worlds and plugins.</li>
+<li>Put <strong>DevOptimizer-v0.0.1.jar</strong> in the server’s <code>plugins</code> folder. When upgrading, replace the previous JAR and keep the <code>plugins/DevOptimizer</code> folder. Leave only one DevOptimizer JAR installed.</li>
+<li>Start the server. Look for DevOptimizer in the startup messages.</li>
+<li>As an operator, run <code>/dopt status</code> in Minecraft. In the server console, enter <code>dopt status</code> without the slash.</li>
+</ol>
+<h2>Your first check</h2>
+<p>Run <code>/dopt help</code> to open the menu. Once the plugin has collected enough readings, run <code>/dopt health</code>. With default settings this usually takes about 30 seconds at normal tick speed.</p>
+<p>Keep <strong>Auto Detect</strong> selected while you learn what the recommendations mean. If you edit <code>plugins/DevOptimizer/config.yml</code>, save it and run <code>/dopt reload</code>. Only give <code>devoptimizer.admin</code> to trusted administrators.</p>
+<h2>Before using online monitoring</h2>
+<p>Fresh installs use the shared dashboard by default. If you want to keep monitoring local from the first start, place a copy of the plugin’s default config.yml in <code>plugins/DevOptimizer</code> before startup and set the mode under <code>connection</code> to <code>LOCAL</code>. See <a href="#dashboard">Dashboard</a> for privacy and sign-in details.</p>
+<p>If the command is unknown, check the startup log for plugin loading errors and confirm that the JAR is directly inside <code>plugins</code>.</p>
+</section><section id="features"><small>02 / Server tools</small><h1>What DevOptimizer does</h1>
+<h2>Find where to look first</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>How it helps</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Server health</td>
+<td>Combines tick speed, tick time, CPU, memory and garbage collection readings into a score. Priorities show which readings lowered it most.</td>
+</tr>
+<tr class="even">
+<td>World monitoring</td>
+<td>Highlights busy chunks, groups of entities and frequent redstone or hopper activity so you can inspect the area in game.</td>
+</tr>
+<tr class="odd">
+<td>Plugin profiling</td>
+<td>Ranks plugin activity observed on the main server thread. Use the ranking to choose what to investigate. A high ranking alone does not prove a plugin caused lag.</td>
+</tr>
+<tr class="even">
+<td>Settings review</td>
+<td>Suggests settings to review based on server load and player activity. A busy server that is running smoothly may need no changes.</td>
+</tr>
+<tr class="odd">
+<td>Performance history</td>
+<td>Helps you compare incidents across time when history is enabled.</td>
+</tr>
+<tr class="even">
+<td>Before-and-after graphs</td>
+<td>Compare readings at similar player counts to see whether an adjustment helped.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Choose how much control to give the plugin</h2>
+<p><strong>Auto Detect</strong> gives you a chance to review proposed actions. Leave a proposal unapproved if you only want to observe the server.</p>
+<p><strong>Executioner</strong> can carry out eligible actions automatically. Check the enabled actions and exemptions before switching modes. You can exclude important areas, entities or plugins from the relevant checks.</p>
+<h2>What players might notice</h2>
+<ul>
+<li>A shorter view distance can reduce terrain sent to players, but distant builds may disappear from sight sooner.</li>
+<li>A shorter simulation distance can reduce work around players and change how farms or mobs behave.</li>
+<li>Removing entities can reduce work in crowded areas. Removed entities cannot be recovered with the plugin’s distance restore command.</li>
+</ul>
+<p>Start with a reversible change and keep a backup. If the server already runs smoothly, leave its settings alone.</p>
+</section><div class="gallery"><a class="shot" href="plugins.png" target="_blank" rel="noopener"><img loading="lazy" src="plugins.png" alt="Plugin activity dashboard example"><span>Plugin activity ↗</span></a><a class="shot" href="configuration.png" target="_blank" rel="noopener"><img loading="lazy" src="configuration.png" alt="Settings review dashboard example"><span>Settings review ↗</span></a></div><section id="performance"><small>03 / Server tools</small><h1>Investigate lag and measure improvement</h1>
+<h2>Read the numbers</h2>
+<ul>
+<li><strong>TPS</strong> means ticks per second. A server running at the usual speed completes 20 ticks each second.</li>
+<li><strong>MSPT</strong> means milliseconds per tick. At 20 TPS the server has 50 milliseconds for each tick. Repeatedly going over that budget can slow gameplay.</li>
+<li><strong>CPU, memory and garbage collection</strong> help explain what else was happening when ticks slowed. High memory use alone does not establish a problem.</li>
+</ul>
+<p>Run <code>/dopt health</code> to see the current priorities. The default ranges are <strong>Healthy</strong> at 85–100, <strong>Watch</strong> at 56–84 and <strong>Critical</strong> at 0–55. Missing readings are excluded. Check which readings are available before comparing scores.</p>
+<h2>Example — Players report lag near a trading hall</h2>
+<ol type="1">
+<li>Check TPS and MSPT while players are experiencing the problem. If ticks are stable and only one player is affected, check their connection or game performance too.</li>
+<li>Run <code>/dopt hotspots</code> and inspect the area. A crowded chunk is a clue. Check whether villagers, hoppers or another activity were busy at the same time.</li>
+<li>Open <strong>Comparisons</strong> on the <a href="#dashboard">Dashboard</a>. Wait for the baseline to fill. By default it shows <strong>20/20</strong>.</li>
+<li>Try one reversible change, such as temporarily switching off a nearby item sorter. For a manual change, run <code>/dopt compare mark</code> immediately afterward. If DevOptimizer already started a comparison, let it finish.</li>
+<li>Keep player activity similar. Check the graphs after the second set of readings finishes.</li>
+</ol>
+<p>A drop from 60 to 42 MSPT puts the average tick back within the 50 ms budget. Repeat the test before making a permanent change and check that the farm still works as intended.</p>
+<h2>Decide what to keep</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Result</th>
+<th>Next step</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Improved</td>
+<td>Confirm the improvement during another busy period.</td>
+</tr>
+<tr class="even">
+<td>Similar</td>
+<td>If players lost a useful feature, consider restoring it.</td>
+</tr>
+<tr class="odd">
+<td>Mixed</td>
+<td>Check both TPS and MSPT and repeat the test.</td>
+</tr>
+<tr class="even">
+<td>Regressed</td>
+<td>Review what changed and consider undoing it.</td>
+</tr>
+<tr class="odd">
+<td>Inconclusive</td>
+<td>Wait for stable attendance and a fresh baseline.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Comparisons give advice. They do not automatically undo your changes. For an active distance trial, check the current values before using <strong>Restore now</strong>. For a manual change, restore the original setting yourself.</p>
+</section><section id="dashboard"><small>04 / Server tools</small><h1>Monitor your server online</h1>
+<p>Use the dashboard to check server health, follow performance graphs and review suggestions while your server is running.</p>
+<h2>Sign in</h2>
+<ol type="1">
+<li>Join your server as an operator or authorized administrator.</li>
+<li>Run <code>/dopt web test</code> to check connectivity.</li>
+<li>Run <code>/dopt web</code> in game. Open the private link and enter the verification code.</li>
+<li>Confirm that the player count matches your server. Start with <strong>Overview</strong>.</li>
+<li>Select <strong>Lock</strong> when you finish.</li>
+</ol>
+<p>Keep the link and code private. If either expires, run <code>/dopt web</code> again. Opening the public dashboard address by itself only gives sign-in instructions.</p>
+<h2>Where to look</h2>
+<div class="table"><table>
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Dashboard tab</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>What needs attention first?</td>
+<td>Overview</td>
+</tr>
+<tr class="even">
+<td>Was CPU or memory under pressure?</td>
+<td>Hardware</td>
+</tr>
+<tr class="odd">
+<td>Which plugins were active during slow ticks?</td>
+<td>Plugins and Profiling</td>
+</tr>
+<tr class="even">
+<td>Which settings should I review?</td>
+<td>Configuration</td>
+</tr>
+<tr class="odd">
+<td>What changes are waiting for approval?</td>
+<td>Review</td>
+</tr>
+<tr class="even">
+<td>Did the last adjustment help?</td>
+<td>Comparisons</td>
+</tr>
+<tr class="odd">
+<td>Has this happened before?</td>
+<td>History</td>
+</tr>
+</tbody>
+</table></div>
+<p>Available tabs depend on your permissions and enabled features. You can inspect a recommendation without approving it.</p>
+<h2>Privacy and access</h2>
+<p>Community mode uses the shared DevKlioh service. You do not need an extra public port or a separate hosting account. The service handles sign-in information and dashboard traffic, which can include player identifiers, reports and administrator actions. Choose local mode if you prefer to keep monitoring on your own machine.</p>
+<p>If the connection test fails, check that online monitoring is enabled and that the host allows outgoing secure web connections. If a graph is empty, allow time for samples to accumulate.</p>
+</section><p>Example screens with sample data. Select an image to open it at full size. Your dashboard may look different.</p><div class="gallery"><a class="shot" href="monitor.png" target="_blank" rel="noopener"><img loading="lazy" src="monitor.png" alt="Machinery activity dashboard example"><span>Machinery activity ↗</span></a><a class="shot" href="history91.png" target="_blank" rel="noopener"><img loading="lazy" src="history91.png" alt="Performance history dashboard example"><span>Performance history ↗</span></a></div><section id="commands"><small>05 / Reference</small><h1>Command finder</h1><p>Use these in game with administrator access. Omit the slash in your server console. Replace ID with the exact proposal identifier. Brackets indicate an optional argument. Copying a command does not run it.</p><p><strong>Check the action first.</strong> Confirming a proposal can permanently remove entities. Restore applies to managed distances only.</p><input id="filter" type="search" placeholder="Search commands, e.g. health or chunks" aria-label="Search commands"><p id="count" aria-live="polite"></p><div id="list"><article><div><code>/dopt help</code><p>Open the interactive menu. Click to fill commands or use help 2 for page two</p></div><button>Copy</button></article><article><div><code>/dopt web test</code><p>Check the dashboard URL and connectivity</p></div><button>Copy</button></article><article><div><code>/dopt profile</code><p>Read performance samples and incidents</p></div><button>Copy</button></article><article><div><code>/dopt health</code><p>Check the rolling health score and ranked priorities</p></div><button>Copy</button></article><article><div><code>/dopt compare [mark]</code><p>View comparison status or mark a manual change</p></div><button>Copy</button></article><article><div><code>/dopt rankings</code><p>Show the most recent main-thread ranking and recommendations</p></div><button>Copy</button></article><article><div><code>/dopt hardware</code><p>Read CPU, memory, GC and storage diagnostics and recommendations</p></div><button>Copy</button></article><article><div><code>/dopt database</code><p>Check database state and per-run counters</p></div><button>Copy</button></article><article><div><code>/dopt database flush</code><p>Request a background write</p></div><button>Copy</button></article><article><div><code>/dopt adaptive</code><p>View the adaptive profile, load, pending decision and recovery timers</p></div><button>Copy</button></article><article><div><code>/dopt web</code><p>Open public status in plain DIRECT mode, otherwise request a private link and code. Also available with devoptimizer.web</p></div><button>Copy</button></article><article><div><code>/dopt config</code><p>Show the current report and IDs</p></div><button>Copy</button></article><article><div><code>/dopt config scan</code><p>Queue a new configuration scan</p></div><button>Copy</button></article><article><div><code>/dopt config apply ID</code><p>Apply one reviewed server setting</p></div><button>Copy</button></article><article><div><code>/dopt config dismiss ID</code><p>Suppress a recommendation until reload</p></div><button>Copy</button></article><article><div><code>/dopt config rollback ID</code><p>Restore one matching previous value</p></div><button>Copy</button></article><article><div><code>/dopt plugins</code><p>List plugin scheduler samples and configuration hints</p></div><button>Copy</button></article><article><div><code>/dopt machinery</code><p>Show active machinery limits and tracked category counts</p></div><button>Copy</button></article><article><div><code>/dopt chunks</code><p>Show chunk counters, recent alerts and ticket observations</p></div><button>Copy</button></article><article><div><code>/dopt status</code><p>Show mode, rolling performance, pending IDs and active distances</p></div><button>Copy</button></article><article><div><code>/dopt discover</code><p>List hardware, Java, server, inventory counts, worlds and plugins</p></div><button>Copy</button></article><article><div><code>/dopt hotspots</code><p>Show scan status, entity exemption count, pending ID and recent alerts</p></div><button>Copy</button></article><article><div><code>/dopt entities</code><p>Alias for hotspots</p></div><button>Copy</button></article><article><div><code>/dopt confirm ID</code><p>Recheck and apply the matching pending proposal</p></div><button>Copy</button></article><article><div><code>/dopt decline ID</code><p>Cancel that proposal and start its cooldown</p></div><button>Copy</button></article><article><div><code>/dopt restore</code><p>Cancel requests and attempt distance restoration</p></div><button>Copy</button></article><article><div><code>/dopt reload</code><p>Validate settings, restore managed distances and restart sampling</p></div><button>Copy</button></article></div></section><section id="faq"><small>06 / Reference</small><h1>Common questions</h1>
+<details><summary>Do I need a separate web hosting account?</summary><p>No. Community mode uses the shared service. Run <code>/dopt web</code> for your private link and code.</p></details>
+<details><summary>Can I monitor without changing gameplay?</summary><p>Start with Auto Detect and leave proposals unapproved. Review your current settings if you previously enabled automatic actions.</p></details>
+<details><summary>Why is my comparison inconclusive?</summary><p>Let the baseline fill first. Avoid overlapping adjustments and compare similar player counts. A long gap or an early restore can interrupt the test.</p></details>
+<details><summary>Where can I get help?</summary><p>Visit <a href="https://discord.gg/D9NkMAMTd3">DevKlioh on Discord</a>. Include your server version and the symptoms. Remove private links, codes and credentials before sharing screenshots.</p></details></section><footer>© DevKlioh · DevOptimizer <a href="#overview">Back to top ↑</a></footer></main></div></body></html>
