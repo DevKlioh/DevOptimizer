@@ -6,7 +6,7 @@
 
 **Find what’s slowing your server down. Measure whether your changes help.**
 
-![Version 0.0.1](https://img.shields.io/badge/version-0.0.1-54e6b1?style=flat-square&labelColor=101a21)
+![Version 0.0.2](https://img.shields.io/badge/version-0.0.2-54e6b1?style=flat-square&labelColor=101a21)
 ![Paper and Purpur](https://img.shields.io/badge/platform-Paper%20%26%20Purpur-54e6b1?style=flat-square&labelColor=101a21)
 ![Minecraft target 1.21.11 and later](https://img.shields.io/badge/target-1.21.11%2B-54e6b1?style=flat-square&labelColor=101a21)
 ![Free plugin](https://img.shields.io/badge/plugin-Free-54e6b1?style=flat-square&labelColor=101a21)
@@ -16,6 +16,8 @@
 </div>
 
 ---
+**v0.0.2 release candidate** — Test on staging before upgrading. Use /dopt diagnose, /dopt worlds, /dopt smart and /dopt reports to investigate load. Automatic removals and file edits require explicit opt-in. Discord notifications are disabled by default.
+
 
 DevOptimizer helps Minecraft server owners investigate lag and decide which changes are worth keeping. When players report slowdowns, you can check tick performance, inspect busy areas and compare results at similar player counts.
 

@@ -1,0 +1,17 @@
+{
+  "version": "0.0.2",
+  "channel": "stable",
+  "critical": false,
+  "changelog": [
+    "Added capacity estimates, five-minute attendance forecasts, preset comparisons and optional Discord alerts.",
+    "Added rolling player workload comparisons and sustained slowdown indicators.",
+    "Added Gameplay First, Advisory Only and farm safeguards for Executioner.",
+    "Added file filters, setting previews and verified multi-step rollback.",
+    "Added plugin sample shares, activity filters and safer temporary maintenance.",
+    "Added interactive alert cards with previews, reminders and session history.",
+    "Added tick stability advice, slow tick percentiles and sustained pressure alerts.",
+    "Added release notifications and manual update checks.",
+    "Added optimization profiles, performance reports and optional Discord alerts.",
+    "Grouped dashboard tools under Monitor, Alerts, Plugins, YAML and History."
+  ]
+}
